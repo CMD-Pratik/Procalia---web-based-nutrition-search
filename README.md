@@ -1,168 +1,232 @@
-# Procalia backend
+# Procalia – Indian Food Nutrition Search Engine
 
-A small Flask server that searches the [USDA FoodData Central API](https://fdc.nal.usda.gov/api-guide/)
-and returns foods in one consistent JSON format. Your API key stays on the server and is never sent to the browser.
+**Procalia** is a web-based nutrition search and food analysis system that helps users explore nutritional information for Indian and other foods. It combines a local Indian food dataset with the **USDA FoodData Central API** to provide food search, nutritional details, dietary filtering, and serving-size-based nutrition calculations.
 
-## 1. Setup (macOS / Safari-friendly)
+The application is developed using Python Flask for the backend and HTML, CSS, and JavaScript for the frontend.
 
-Put `app.py`, `requirements.txt`, `.env.example`, `.gitignore` and the `tests/` folder in your project folder
-(next to `index.html`, `styles.css`, `script.js`). Then in Terminal:
+---
 
-```bash
-cd path/to/your/project
-python3 -m venv venv              # create an isolated Python environment
-source venv/bin/activate          # turn it on (do this every new Terminal session)
-pip install -r requirements.txt   # install Flask, requests, python-dotenv, pytest
-```
+## 1. Project Overview
 
-### Create your `.env` file
+Finding reliable nutritional information for everyday Indian foods can be challenging. Procalia addresses this by providing a centralized platform where users can search for foods and view their nutritional values through a simple and user-friendly interface.
 
-```bash
-cp .env.example .env
-```
+The system combines locally stored Indian food records with data retrieved from the USDA FoodData Central API, making food information easier to explore.
 
-Open `.env` in a text editor and replace `your_usda_api_key_here` with your key. Nothing else, no quotes:
+## 2. Project Objectives
 
-```
-USDA_API_KEY=abc123yourrealkey
-```
+- Develop a user-friendly web-based nutrition search application.
+- Provide nutritional information for Indian and other food items.
+- Integrate a local food dataset with the USDA FoodData Central API.
+- Allow users to filter foods based on dietary preferences.
+- Calculate nutritional values according to selected serving sizes.
+- Present food information through a clean and responsive interface.
 
-`.env` is listed in `.gitignore`, so git will not upload it. Only `.env.example` (with a placeholder) is committed.
+## 3. Key Features
 
-### Getting a key
+### Food Search
+- Search for food items by name.
+- Display results from the local Indian food dataset and USDA FoodData Central API.
+- Load the local Indian food records when the search field is empty.
+- Restore the default Indian food results when the search is cleared.
 
-* **Personal key (recommended):** free, instant, by email at <https://fdc.nal.usda.gov/api-key-signup>.
-  At the time of writing the limit is about 1,000 requests per hour per IP address.
-* **`DEMO_KEY`:** works with no signup (`USDA_API_KEY=DEMO_KEY`) but is shared by everyone and has a tiny limit
-  (roughly 30 requests/hour and 50/day per IP). You will see `429 rate_limited` quickly. Fine for a first test only.
+### Nutritional Information
+Display important nutritional values, including:
 
-Check the USDA site for current limits; they can change.
+- Calories
+- Protein
+- Carbohydrates
+- Fat
+- Fiber
 
-## 2. Run the server
+### Dietary Filters
+Users can filter food items using the available dietary categories:
 
-```bash
-python app.py
-```
+- Vegetarian
+- Vegan
+- Non-vegetarian
+- Gluten-free
+- Dairy-free
 
-It starts at **http://127.0.0.1:5001** (port 5001 because macOS uses 5000 for AirPlay Receiver).
-Stop it with `Ctrl+C`.
+Multiple dietary filters can be selected together.
 
-## 3. Try it in Safari
+### Serving Size Calculator
+- Select serving sizes of 50 g, 100 g, 150 g, or 200 g.
+- Automatically recalculate nutritional values based on the selected serving size.
+- Display updated nutritional information without manually calculating values.
 
-Open these addresses:
+### Food Categories and Sorting
+- Browse food items using category filters.
+- Sort food results using the available sorting options.
 
-| What | URL |
+## 4. Technology Stack
+
+| Component | Technology |
 |---|---|
-| Is it running? | http://127.0.0.1:5001/api/health |
-| Search | http://127.0.0.1:5001/api/foods/search?q=chicken |
-| Page 2, 10 per page | http://127.0.0.1:5001/api/foods/search?q=chicken&page=2&page_size=10 |
-| Include supermarket products | http://127.0.0.1:5001/api/foods/search?q=granola&data_type=Branded |
-| One food by FDC ID | http://127.0.0.1:5001/api/foods/171477 |
-| Your frontend (served by Flask) | http://127.0.0.1:5001/ |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python |
+| Backend Framework | Flask |
+| Local Data Storage | JSON |
+| External Nutrition Data | USDA FoodData Central API |
+| Environment Configuration | Python dotenv |
+| Development Environment | Visual Studio Code |
 
-Search parameters: `q` (required, max 100 chars), `page` (default 1), `page_size` (1 to 50, default 25),
-`data_type` (comma list of `Foundation`, `SR Legacy`, `Survey (FNDDS)`, `Branded`; default is the first three).
+## 5. Food Data Sources
 
-## 4. Response format
+Procalia uses two sources of nutritional information:
 
-*(Illustrative example. Real values always come from USDA, and nothing is made up by this server.)*
+**1. Local Indian Food Dataset**
 
-`GET /api/foods/search?q=chicken breast`
+The application includes approximately 620 Indian food records. The dataset is stored in `foods.json` and uses nutritional references from:
 
-```json
-{
-  "page": 1,
-  "page_size": 25,
-  "total_hits": 120,
-  "total_pages": 5,
-  "results": [
-    {
-      "fdc_id": 171477,
-      "name": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
-      "data_type": "SR Legacy",
-      "category": "Poultry Products",
-      "brand": null,
-      "description": null,
-      "basis": "per_100g",
-      "nutrients": {
-        "calories_kcal": 165.0,
-        "protein_g": 31.02,
-        "carbs_g": 0.0,
-        "fat_g": 3.57,
-        "fiber_g": null
-      },
-      "serving": null
-    }
-  ],
-  "query": "chicken breast"
-}
+- Indian Food Composition Tables (IFCT), 2017
+- Gopalan et al., 2004
+
+**2. USDA FoodData Central API**
+
+The application integrates the USDA FoodData Central API to retrieve additional food information through online search.
+
+## 6. System Architecture
+
+Procalia follows a frontend–backend architecture.
+
+**Frontend:**
+- `index.html` provides the structure of the application.
+- `styles.css` controls the visual appearance and layout.
+- `script.js` handles user interactions, search operations, filters, and serving-size calculations.
+
+**Backend:**
+- `app.py` runs the Flask application and handles backend operations.
+- The backend connects the frontend with the local food dataset and external nutrition API.
+
+**Data Storage:**
+- `foods.json` stores the local Indian food records.
+- The USDA API provides additional food information.
+- `.env` stores the API key securely as an environment variable.
+
+## 7. Frontend and Backend Integration – Completed
+
+The frontend and backend have been successfully connected using Flask.
+
+The application supports communication between the user interface and backend services. Users can search for foods, retrieve nutritional information, apply dietary filters, and calculate nutritional values according to serving size.
+
+The website has been run and tested locally, and its main features are functioning.
+
+## 8. Project Structure
+
+```text
+procalia/
+│
+├── app.py
+├── index.html
+├── styles.css
+├── script.js
+├── foods.json
+│
+├── static/
+│   └── images/
+│       └── hero-bowl.png
+│
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── .env.example
+├── test_app.py
+└── .env
 ```
 
-### The important data rules
+**Note:** `.env` is a local configuration file and must not be uploaded to GitHub. The `.env.example` file provides the required environment variable format without exposing the actual API key.
 
-* **`nutrients` are measured against `basis`**, which is `"per_100g"` (or `"per_100ml"` for Branded liquids).
-  This is USDA's standard measure. It is **not** a serving.
-* **`serving`** is only what USDA reports (mostly Branded foods), e.g.
-  `{"size": 40, "unit": "g", "household_text": "1/2 cup"}`. It is `null` when USDA gives none.
-  The server never multiplies nutrients by a serving size for you.
-* **Missing = `null`**, never `0`. (A real zero, like 0 g carbs in chicken, stays `0.0`.)
-* Units are checked: mg and µg are converted to grams; an unknown unit gives `null` instead of a guess.
-  Energy only counts when USDA gives kcal (kJ is ignored, not converted). If energy number 208 is absent,
-  the Atwater kcal values (957, 958) are used as a fallback.
-* Duplicate IDs and identical records are removed.
-* `GET /api/foods/<fdc_id>` returns the same fields plus `portions`
-  (USDA household measures with gram weights, mostly for Foundation / SR Legacy foods).
+## 9. Installation and Execution
 
-### Errors
+Follow these steps to run Procalia locally.
 
-Every error has the same shape:
+### Prerequisites
 
-```json
-{ "error": { "code": "missing_query", "message": "Please provide a search term, e.g. ?q=chicken" } }
-```
+- Python 3
+- pip
+- Visual Studio Code (recommended)
+- USDA FoodData Central API key for external food search
 
-| Status | `code` | Meaning |
-|---|---|---|
-| 400 | `missing_query`, `query_too_long`, `invalid_parameter`, `invalid_fdc_id` | Bad input |
-| 404 | `not_found` | Unknown FDC ID or URL |
-| 429 | `rate_limited` | USDA rate limit hit |
-| 500 | `server_misconfigured` | `USDA_API_KEY` not set |
-| 502 | `usda_unreachable`, `usda_auth_failed`, `usda_error`, `usda_malformed_response` | USDA problem |
-| 504 | `usda_timeout` | USDA too slow (10 s limit) |
-
-The server never silently falls back to `foods.json`. If USDA fails, you get an error.
-
-## 5. Run the tests
+### Step 1: Clone the Repository
 
 ```bash
-pytest
+git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-They cover input validation, nutrient normalization (units, missing values, serving vs per-100g) and error
-handling. They use fake USDA responses, so they need no internet and use none of your quota.
+Replace `YOUR_GITHUB_REPOSITORY_URL` with the actual repository URL.
 
-## 6. Connecting the frontend (not done yet)
+### Step 2: Navigate to the Project Folder
 
-I did **not** change your frontend files. Things to know before you do:
+```bash
+cd procalia
+```
 
-1. **Data source.** `script.js` loads everything through `getFoods()` from the hardcoded `RAW_FOODS` list and
-   filters it in the browser on every keystroke. USDA must be searched by text, so you would call
-   `/api/foods/search?q=...` when the user types (ideally after a short pause, to protect your rate limit),
-   then apply protein/calorie filters to the returned results.
-2. **Per serving vs per 100 g.** The cards and filters currently treat `kcal` and `protein` as *per serving*.
-   USDA data is *per 100 g*. Decide whether to label cards "per 100 g" or to calculate servings yourself.
-   Mixing them silently would give wrong results.
-3. **Field mapping.** The frontend expects `name, category, serving, kcal, protein, carbs, fat, tags`.
-   Roughly: `kcal ← nutrients.calories_kcal`, `protein ← nutrients.protein_g`, `carbs ← nutrients.carbs_g`,
-   `fat ← nutrients.fat_g`, `category ← category or data_type`.
-4. **`null` values.** `cardHTML` does `f.protein * 4`, so `null` shows as 0 in the bar and `"null g"` in text.
-   It needs a "not available" display.
-5. **Dietary filters.** `tags` (`vegan`, `gf`, `df`, ...) don't exist in USDA data, and I will not guess them.
-   The diet chips and the category dropdown (your 6 hardcoded categories) will not work with USDA data
-   until you decide how to handle them (hide them, or filter on USDA's own categories).
-6. **Escaping.** `cardHTML` inserts `f.name` straight into `innerHTML`. With external data you should
-   escape text first (or use `textContent`) to avoid HTML injection.
-7. **File name.** Your project uses `styles.css`; the brief said `style.css`. I used `styles.css`
-   because that's what `index.html` links to.
-8. **Same address.** Open the frontend via `http://127.0.0.1:5001/` (served by Flask). If you open
-   `index.html` as a file instead, the browser blocks API calls unless CORS is added.
+### Step 3: Create a Virtual Environment
+
+```bash
+python3 -m venv .venv
+```
+
+### Step 4: Activate the Virtual Environment
+
+For macOS and Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### Step 5: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Configure the API Key
+
+Create a `.env` file in the project root directory and add:
+
+```env
+USDA_API_KEY=your_actual_api_key
+```
+
+Replace the placeholder with your own USDA FoodData Central API key.
+
+### Step 7: Run the Application
+
+```bash
+python3 app.py
+```
+
+### Step 8: Open the Website
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5001/
+```
+
+The Procalia application should now be accessible locally.
+
+## 10. Testing
+
+The application has been run locally to verify the frontend and backend integration and the main user-facing features.
+
+The frontend test suite has also reported 10 passing tests during development.
+
+## 11. Future Enhancements
+
+Possible future improvements include:
+
+- User accounts and personalized nutrition profiles.
+- Daily food intake tracking.
+- Meal planning and nutrition summaries.
+- Additional Indian regional food records.
+- Enhanced nutritional analysis and reporting.
+- Improved mobile responsiveness.
+
+
+## 12. Conclusion
+
+Procalia provides a simple and accessible platform for exploring nutritional information about Indian and other foods. By combining a local Indian food dataset with the USDA FoodData Central API, the system offers food search, nutritional details, dietary filtering, and serving-size calculations through an integrated web application.
+
+The project demonstrates the practical use of frontend technologies, Python Flask, JSON-based data storage, and external API integration to develop a functional nutrition search system.

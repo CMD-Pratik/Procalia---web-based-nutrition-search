@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Procalia – Find foods by protein and calories</title>
+  <meta name="description" content="Enter your protein and calorie targets and Procalia shows foods that fit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a href="#top" class="logo">Pro<span>calia</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav">
+        <a href="#search">Search</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+  <div class="hero-copy">
+    <span class="hero-kicker">Smart Nutrition. Better Choices.</span>
+
+    <h1>Tell us your numbers. We'll find the food.</h1>
+
+    <p class="lead">
+      Set a protein minimum and a calorie limit. Procalia lists every food
+      that fits, with the macro split on each card.
+    </p>
+  </div>
+
+  <div class="hero-art">
+    <img
+      src="/static/images/hero-bowl.png"
+      alt="A healthy bowl with grilled chicken, grains, greens and vegetables"
+    >
+  </div>
+</section>
+
+    <section id="search" class="wrap">
+      <form id="filters" class="panel" autocomplete="off">
+        <div class="row">
+          <label class="field">Min protein (g)
+            <input type="number" id="protein" min="0" max="100" step="1" placeholder="e.g. 20" inputmode="numeric" aria-describedby="proteinErr">
+            <span class="err" id="proteinErr"></span>
+          </label>
+          <label class="field">Min calories (kcal)
+            <input type="number" id="minCal" min="0" max="1500" step="1" placeholder="e.g. 50" inputmode="numeric" aria-describedby="minCalErr">
+            <span class="err" id="minCalErr"></span>
+          </label>
+          <label class="field">Max calories (kcal)
+            <input type="number" id="maxCal" min="0" max="1500" step="1" placeholder="e.g. 300" inputmode="numeric" aria-describedby="maxCalErr">
+            <span class="err" id="maxCalErr"></span>
+          </label>
+          <label class="field grow">Name contains
+            <input type="search" id="query" placeholder="chicken, lentils, yogurt…">
+          </label>
+        </div>
+
+        <div class="row">
+          <label class="field">Category
+            <select id="category"><option value="">All categories</option></select>
+          </label>
+          <label class="field">Sort by
+            <select id="sort">
+              <option value="protein-desc">Highest protein</option>
+              <option value="protein-asc">Lowest protein</option>
+              <option value="cal-asc">Lowest calories</option>
+              <option value="cal-desc">Highest calories</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="diets">
+          <legend>Dietary needs</legend>
+          <label class="chip"><input type="checkbox" name="diet" value="vegetarian"><span>Vegetarian</span></label>
+          <label class="chip"><input type="checkbox" name="diet" value="vegan"><span>Vegan</span></label>
+          <label class="chip"><input type="checkbox" name="diet" value="nonveg"><span>Non-vegetarian</span></label>
+          <label class="chip"><input type="checkbox" name="diet" value="gf"><span>Gluten-free</span></label>
+          <label class="chip"><input type="checkbox" name="diet" value="df"><span>Dairy-free</span></label>
+        </fieldset>
+
+        <div class="presets">
+          <span>Try:</span>
+          <button type="button" data-p="20" data-c="200">20 g protein under 200 kcal</button>
+          <button type="button" data-p="30" data-c="400">Post-workout meal</button>
+          <button type="button" data-p="10" data-c="150">Light snack</button>
+          <button type="reset" class="ghost" id="reset">Clear all</button>
+        </div>
+      </form>
+
+      <div class="results-head">
+        <h2 id="count" aria-live="polite">Foods</h2>
+        <ul class="legend" aria-label="Macro colors">
+          <li><i class="dot p"></i>Protein</li>
+          <li><i class="dot c"></i>Carbs</li>
+          <li><i class="dot f"></i>Fat</li>
+        </ul>
+      </div>
+      <p id="dietNote" class="diet-note" aria-live="polite"></p>
+      <div id="results" class="grid"></div>
+    </section>
+
+    <section id="how" class="wrap info">
+      <h2>How it works</h2>
+      <p>Each food lists protein, carbs, fat and calories for one realistic serving. Procalia filters that list by your limits and ranks what's left. Sort by protein or calories to see the best fits first.</p>
+      <p>The bar on each card shows where the calories come from, so a food with 20 g of protein and a lot of fat is easy to spot.</p>
+      <p>Dietary labels are cautious. A label appears only when the food's category (and, for cereals, its species) supports it. "Unverified" means the data is not enough to say, and foods like that are never shown when you tick a dietary filter. Eggs are left unlabelled because diets disagree about them, and cross-contamination cannot be checked, so always read the packaging if you have an allergy or coeliac disease.</p>
+    </section>
+
+    <section id="about" class="wrap info">
+      <h2>About</h2>
+      <p>Procalia currently runs on a small built-in food list, so it works offline. Values are rounded averages for cooked or ready-to-eat foods and can differ by brand. The data loads through one function, so swapping in a nutrition API later is a small change.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">© <span id="year"></span> Procalia. Nutrition values are estimates, not medical advice.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
